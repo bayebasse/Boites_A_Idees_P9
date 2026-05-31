@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sunu-Idées</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- CSS personnalisé -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+
+<body class="bg-black text-gray-200 min-h-screen">
+
+
+    <header class="bg-red-950 shadow-lg p-6 border-b border-red-800">
+
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+
+            <div>
+                <h1 class="text-4xl font-bold text-white">
+                    Sunu-Idées
+                </h1>
+
+                <p class="text-gray-300 mt-2">
+                    Tableau de bord collaboratif des Apprenants P9
+                </p>
+            </div>
+
+            <div class="bg-black px-5 py-3 rounded-xl border border-red-800 shadow-md">
+                <p class="text-sm text-gray-400">
+                    Nombre total d'idées
+                </p>
+
+                <h2 id="totalIdees" class="text-3xl font-bold text-red-400">
+                    0
+                </h2>
+            </div>
+
+        </div>
+
+    </header>
+
+     <main class="max-w-7xl mx-auto p-6 grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+
+    
+        <section class="lg:col-span-1 bg-zinc-900 rounded-2xl p-6 shadow-xl border border-zinc-700 h-fit">
+
+            <h2 class="text-2xl font-bold mb-6 text-red-400">
+                Ajouter une idée
+            </h2>
+
+
+            <form id="ideeForm" class="space-y-5">
+
+                
+                <div>
+                    <label class="block mb-2 font-semibold">
+                        Titre
+                    </label>
+
+                    <input
+                        type="text"
+                        id="titre"
+                        placeholder="Ex: Plateforme IA pour la Promo"
+                        class="w-full p-3 rounded-lg bg-black border border-zinc-700 focus:outline-none focus:border-red-500"
+                        required
+                    >
+                </div>
+                 <div>
+                    <label class="block mb-2 font-semibold">
+                        Catégorie
+                    </label>
+
+                    <select
+                        id="categorie"
+                        class="w-full p-3 rounded-lg bg-black border border-zinc-700 focus:outline-none focus:border-red-500"
+                    >
+                        <option value="Pédagogie">Pédagogie</option>
+                        <option value="Événement">Événement</option>
+                        <option value="Vie de campus">Vie de campus</option>
+                        <option value="Amélioration technique">Amélioration technique</option>
+                    </select>
+                </div>
+                 <div>
+                    <label class="block mb-2 font-semibold">
+                        Description
+                    </label>
+
+                    <textarea
+                        id="description"
+                        rows="6"
+                        placeholder="Décrivez votre idée..."
+                        class="w-full p-3 rounded-lg bg-black border border-zinc-700 focus:outline-none focus:border-red-500"
+                        required
+                    ></textarea>
+                </div>
+                <button
+                    type="submit"
+                    class="w-full bg-red-800 hover:bg-red-700 transition-all duration-300 p-3 rounded-xl font-bold text-white"
+                >
+                    Publier l'idée
+                </button>
+
+            </form>
+
+        </section>
+
+        <section class="lg:col-span-2">
+
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4 mb-6">
+
+                <h2 class="text-3xl font-bold text-white">
+                    Mur des idées
+                </h2>
+
+                <select
+                    id="filtreCategorie"
+                    class="bg-zinc-900 border border-zinc-700 p-3 rounded-lg"
+                >
+                    <option value="Toutes">Toutes les catégories</option>
+                    <option value="Pédagogie">Pédagogie</option>
+                    <option value="Événement">Événement</option>
+                    <option value="Vie de campus">Vie au Fabrique</option>
+                    <option value="Amélioration technique">Autres</option>
+                </select>
+
+            </div>
+             <div
+                id="listeIdees"
+                class="grid grid-cols-1 md:grid-cols-2 gap-6"
+            >
+
+                
+
+            </div>
+
+        </section>
+
+    </main>
+
+     
+    <script src="app.js"></script>
+
+</body>
+</html>
